@@ -1,6 +1,13 @@
 # Taskflow API
 
-The default base URL is `http://localhost:8080/api`. Send request bodies as JSON with `Content-Type: application/json`. All endpoints except registration and login require `Authorization: Bearer <token>`.
+| Environment | Base URL |
+| --- | --- |
+| Production | `https://taskflow-jatin.onrender.com/api` |
+| Local | `http://localhost:8080/api` |
+
+[GET /health](https://taskflow-jatin.onrender.com/api/health) is public and returns HTTP 200 with `{"status":"ok"}` when the server responds.
+
+Send request bodies as JSON with `Content-Type: application/json`. All endpoints except health, registration and login require `Authorization: Bearer <token>`.
 
 ## Authentication
 

@@ -1,5 +1,7 @@
 # Taskflow · Task Management System
 
+**[Open Taskflow](https://taskflow-jatin.onrender.com/)** · [API reference](API.md) · [Service health](https://taskflow-jatin.onrender.com/api/health)
+
 Taskflow helps you organize daily work in a list, a Kanban board or a calendar. Sign in to save tasks to your personal workspace. The planner on the welcome page is temporary and clears when you leave it.
 
 Built for the CHALKSNBOARD Software Engineering Intern assignment.
@@ -11,6 +13,10 @@ Built for the CHALKSNBOARD Software Engineering Intern assignment.
 - Move cards between Kanban columns or select a calendar date to add a task.
 - Track total, pending, in-progress, completed and overdue tasks. View completion rate, upcoming deadlines and the next seven days of work.
 - Switch between light and dark themes. A daily quote from [DummyJSON](https://dummyjson.com/quotes) includes loading and retry states.
+
+## Try the live app
+
+Open [taskflow-jatin.onrender.com](https://taskflow-jatin.onrender.com/). Choose **Create account** to save tasks, or try the temporary planner without signing in. The free Render service may take about a minute to wake up after inactivity.
 
 ## Run locally
 
@@ -64,6 +70,12 @@ Open the URL Vite prints, usually [localhost:5173](http://localhost:5173/). Choo
 Passwords are hashed with bcryptjs. The browser stores the JWT in session storage. Signing out clears the local session. A previously issued token remains valid until its one-day expiry.
 
 See the [API reference](API.md) for request examples, response formats and error codes.
+
+## Production deployment
+
+The [Render Blueprint](render.yaml) builds React and runs Express as one service. Express serves the files in `frontend/dist` and handles requests under `/api` on the same domain. MongoDB Atlas stores account and task data.
+
+To deploy your own copy, connect the repository to Render as a Blueprint. Provide `MONGO_URL` through Render’s environment settings and allow the service’s outbound IP ranges in Atlas. Render generates `JWT_SECRET`. Keep database credentials out of Git. After deployment, check `/api/health` for `{"status":"ok"}`.
 
 ## Checks
 

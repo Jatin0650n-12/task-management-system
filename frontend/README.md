@@ -1,16 +1,16 @@
-# React + Vite
+# Taskflow frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+[Live app](https://taskflow-jatin.onrender.com/) · [Project setup](../README.md#run-locally) · [API reference](../API.md)
 
-Currently, two official plugins are available:
+The React frontend includes a temporary planner, a personal dashboard, task search, a Kanban board and a calendar.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Development
 
-## React Compiler
+Start the backend first. From this directory run the following commands.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm ci
+npm run dev
+```
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Vite uses `http://localhost:8080/api` by default. In production, Express serves the React build and the client uses the relative path `/api`. See [frontend configuration](FRONTEND.md) for overrides and session behavior.
